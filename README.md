@@ -13,7 +13,22 @@ Install [Segment Anything (SAM)](https://github.com/facebookresearch/segment-any
 Install [LAPA](https://github.com/LatentActionPretraining/LAPA). Then, replace the `laq` folder in the LAPA repository with the [`laq` folder](./laq) from this repository.
 
 # Installation
-*(This section is currently empty. Please add any installation instructions here.)*
+First create a conda environment using the provided `environment_ubuntu.yml` file:
+
+```bash
+conda env create -f environment_ubuntu.yml
+```
+
+If you want to manually create an environment, the key packages to install are `tensorflow`, `tensorflow_datasets`, `tensorflow_hub`, `apache_beam`, `matplotlib`, `plotly` and `wandb`.
+
+Install the same versions of `torch` and `torchvision` as used in the main model training environment. Note that this may upgrade the `numpy` version, which could cause compatibility issues. To prevent this, downgrade **numpy to version 1.24.3** after installing PyTorch and TorchVision.
+
+Additionally, install the LAQ package in development mode:
+
+```bash
+cd LAPA/laq
+pip install -e .
+```
 
 # LIBERO Processing
 
@@ -101,7 +116,7 @@ Run `./download_robotwin.py` to download the desired tasks. Use the script `prep
         - episode_K.hdf5
 ```
 
-The steps for LAQ training and conversion to RLDS format are similar to those for LIBERO.  
+The steps for LAQ training and conversion to RLDS format are similar to those for LIBERO. Also remember to check that your model settings, paths, etc., are correct.
 **Important:** For RoboTwin2.0, remember to **remove the image flipping** (i.e., the `[::-1, ::-1]` operation) in `utils.py`, as it is not required for this dataset.
 
 The configuration we used to train LAQ of RoboTwin:
